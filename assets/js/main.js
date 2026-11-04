@@ -216,19 +216,15 @@
 	  const sandboxIDMatch = rootHost.match(/^(.*?)\-external/);
 	  let sandboxID = sandboxIDMatch ? sandboxIDMatch[1] : "";
 
-	  const knownPrefixes = ["demo-erp01", "demo-erp02", "demo-erp03", "demo-erp04", "demo-erp05"];
+	  const knownPrefixes = ["ecddemo-01", "ecddemo-02"];
 
 	  let workspaceId = window.workspaceOverride || "";
 	  if (!workspaceId) {
-		if (sandboxID.startsWith("demo-")) {
+		if (sandboxID.includes("ecddemo-master")) {
+		  workspaceId = "ecddemo";
+	    } else if (sandboxID.startsWith("ecddemo-")) {
 		  workspaceId = sandboxID;
-		} else if (knownPrefixes.includes(sandboxID)) {
-		  workspaceId = sandboxID;
-		} else if (sandboxID.includes("erpdemo-master")) {
-		  workspaceId = "demo-erpmaster01";
-		} else {
-		  workspaceId = "demo-" + sandboxID.replace("01", "");
-		}
+		  }
 	  }
 
 	  const porticoBaseUrl = `https://${workspaceId}.tylerportico.com`;
