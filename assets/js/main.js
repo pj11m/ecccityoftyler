@@ -19,8 +19,16 @@
     window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
   }
 
+  function runWhenLoaded(callback) {
+    if (document.readyState === 'complete') {
+      callback();
+    } else {
+      window.addEventListener('load', callback, { once: true });
+    }
+  }
+
   document.addEventListener('scroll', toggleScrolled);
-  window.addEventListener('load', toggleScrolled);
+  runWhenLoaded(toggleScrolled);
 
   /**
    * Mobile nav toggle
@@ -63,7 +71,7 @@
    */
   const preloader = document.querySelector('#preloader');
   if (preloader) {
-    window.addEventListener('load', () => {
+    runWhenLoaded(() => {
       preloader.remove();
     });
   }
@@ -86,7 +94,7 @@
     });
   });
 
-  window.addEventListener('load', toggleScrollTop);
+  runWhenLoaded(toggleScrollTop);
   document.addEventListener('scroll', toggleScrollTop);
 
   /**
@@ -100,7 +108,7 @@
       mirror: false
     });
   }
-  window.addEventListener('load', aosInit);
+  runWhenLoaded(aosInit);
 
   /**
    * Auto generate the carousel indicators
@@ -144,7 +152,7 @@
     });
   }
 
-  window.addEventListener("load", initSwiper);
+  runWhenLoaded(initSwiper);
 
   /**
    * Animate the skills items on reveal
@@ -197,31 +205,37 @@
   });
 
 
-	document.addEventListener("DOMContentLoaded", function () {
+	const initializeServiceLinks = function () {
 	  const porticoLinks = document.querySelectorAll('[data-portico-path]');
 	  const enerGovLinks = document.querySelectorAll('[data-energov-path]');
 	  const cmLinks = document.querySelectorAll('[data-cm-path]');
 	  const mmLinks = document.querySelectorAll('[data-mm-path]');
+    const exLinks = document.querySelectorAll('[data-ex-path]');
 	  const rootHost = window.location.hostname;
 
 	  const sandboxIDMatch = rootHost.match(/^(.*?)\-external/);
 	  let sandboxID = sandboxIDMatch ? sandboxIDMatch[1] : "";
 
-	  const knownPrefixes = ["ecddemo-01", "ecddemo-02"];
+	  const knownPrefixes = ["demo-erp01", "demo-erp02", "demo-erp03", "demo-erp04", "demo-erp05"];
 
 	  let workspaceId = window.workspaceOverride || "";
 	  if (!workspaceId) {
-		if (sandboxID.includes("ecddemo-master")) {
-		  workspaceId = "ecddemo";
-	    } else if (sandboxID.startsWith("ecddemo-")) {
+		if (sandboxID.startsWith("demo-")) {
 		  workspaceId = sandboxID;
+		} else if (knownPrefixes.includes(sandboxID)) {
+		  workspaceId = sandboxID;
+		} else if (sandboxID.includes("erpdemo-master")) {
+		  workspaceId = "demo-erpmaster01";
+		} else {
+		  workspaceId = "demo-" + sandboxID.replace("01", "");
 		}
 	  }
 
 	  const porticoBaseUrl = `https://${workspaceId}.tylerportico.com`;
 	  const enerGovBaseUrl = `https://${sandboxID}-energov.echo.tylerdeploy.com`;
 	  const cmBaseUrl = `https://${sandboxID}-database.echo.tylerdeploy.com:8447`;
-	  const mmBaseUrl = `https://${sandboxID}-database.echo.tylerdeploy.com:8448/prod/tylermm`;
+	  const mmBaseUrl = `https://${sandboxID}-database.echo.tylerdeploy.com:8448`;
+    const exBaseUrl = `https://${sandboxID}-external.echo.tylerdeploy.com`;
 
 	  // Anchor tag updates
 	  porticoLinks.forEach(el => {
@@ -252,8 +266,15 @@
 		el.rel = "noopener noreferrer";
 	  });
 
+    exLinks.forEach(el => {
+		const path = el.getAttribute("data-ex-path");
+		el.href = `${exBaseUrl}${path}`;
+		if (!el.target) el.target = "_blank";
+		el.rel = "noopener noreferrer";
+	  });
+
 	  // Iframe support
-	  const iframes = document.querySelectorAll("iframe[data-portico-path], iframe[data-energov-path], iframe[data-cm-path], iframe[data-mm-path]");
+	  const iframes = document.querySelectorAll("iframe[data-portico-path], iframe[data-energov-path], iframe[data-cm-path], iframe[data-ex-path]");
 
 	  iframes.forEach(iframe => {
 		if (iframe.hasAttribute("data-portico-path")) {
@@ -265,12 +286,21 @@
 		} else if (iframe.hasAttribute("data-cm-path")) {
 		  const path = iframe.getAttribute("data-cm-path");
 		  iframe.src = `${cmBaseUrl}${path}`;
+      } else if (iframe.hasAttribute("data-ex-path")) {
+		  const path = iframe.getAttribute("data-ex-path");
+		  iframe.src = `${exBaseUrl}${path}`;
 		} else if (iframe.hasAttribute("data-mm-path")) {
 		  const path = iframe.getAttribute("data-mm-path");
 		  iframe.src = `${mmBaseUrl}${path}`;
 		}
 	  });
-	});
+	};
+
+	if (document.readyState === 'loading') {
+	  document.addEventListener('DOMContentLoaded', initializeServiceLinks, { once: true });
+	} else {
+	  initializeServiceLinks();
+	}
 
 
 

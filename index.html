@@ -34,7 +34,7 @@
 </head>
 <body  class="index-page">
 
-  <div id="header-include"></div>
+    <div data-header-include></div>
 
   <main class="main">
 
@@ -129,11 +129,10 @@
               <div class="icon">
                 <i class="bi bi-broadcast"></i>
               </div>
-              <a href="service-calendar.html" class="stretched-link">
-                <h3>Meeting Calendar</h3>
+              <a data-portico-path="/vss/vendor-selfservice/home" class="stretched-link" target="_blank">
+                <h3>Vendor Access</h3>
               </a>
-              <p>View the schedule of City Council and other public agency meetings. You can search for historical meetings
-                 and view the calendar of upcoming meetings, even subscribe to meeting events.</p>
+              <p>Access the City's vendor portal to manage vendor information, submit invoices, and view relevant documents. Submit and track your requests efficiently.</p>
             </div>
           </div><!-- End Service Item -->
 
@@ -142,11 +141,10 @@
               <div class="icon">
                 <i class="bi bi-easel"></i>
               </div>
-              <a href="service-boards.html" class="stretched-link">
-                <h3>Committees & Boards</h3>
+              <a data-portico-path="/tesp/employee-selfservice/home" class="stretched-link" target="_blank">
+                <h3>Employee Access</h3>
               </a>
-              <p>View the directory of boards, commisssions & advisory committees.  
-                You can search for a specific board and view the current term board members.</p>
+              <p>Employee access to the City's internal systems and resources. View and manage your profile, access internal documents, and utilize city services. Submit and track your requests efficiently.</p>
             </div>
           </div><!-- End Service Item -->
 
@@ -216,7 +214,7 @@
               <li><i class="bi bi-check"></i><span>Offer secure access to bill payment portals</span></li>
               <li><i class="bi bi-check"></i><span>Gather community opinions and engage residents through surveys</span></li>
             </ul>
-            <p> Get the app for <a href='https://apps.apple.com/in/app/my-civic-311/id1518277062' target="new">iOS</a> and <a href='https://play.google.com/store/apps/details?id=com.civicapps.mycivicservices&pcampaignid=web_share' target=""new">Andriod</a></p>
+            <p> Get the app for <a href='https://apps.apple.com/in/app/my-civic-311/id1518277062' target="new">iOS</a> and <a href='https://play.google.com/store/apps/details?id=com.civicapps.mycivicservices&pcampaignid=web_share' target="_blank">Andriod</a></p>
           </div>
         </div><!-- Features Item -->
 
@@ -275,7 +273,19 @@
   <!-- Preloader -->
   <div id="preloader"></div>
 
-  <script src="assets/js/include-loader.js"></script>
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/include-header.js"></script>
 
 </body>
 
