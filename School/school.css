@@ -1,0 +1,3 @@
+.index-page .hero::after {
+  background: linear-gradient(to right, color-mix(in srgb, var(--background-color), transparent 90%), var(--background-color)), url("../assets/img/hero-bg-school.png") center top no-repeat;
+}
