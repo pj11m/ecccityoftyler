@@ -207,7 +207,7 @@
 
 	const initializeServiceLinks = function () {
 	  const porticoLinks = document.querySelectorAll('[data-portico-path]');
-
+    const porticoEsrLinks = document.querySelectorAll('[data-esr-portico-path]');
 	  const porticoVenLinks = document.querySelectorAll('[data-ven-portico-path]');
     const porticoEmpLinks = document.querySelectorAll('[data-emp-portico-path]');
     const porticoResLinks = document.querySelectorAll('[data-res-portico-path]');
@@ -234,6 +234,7 @@
 	  }
 
 	  const porticoBaseUrl = `https://${workspaceId}.portico.com`;
+    const porticoEsrBaseUrl = `https://${workspaceId}.esr.tylerapp.com/requestcreate/main`;
     const porticoVenBaseUrl = `https://${workspaceId}.vendoraccess.tylerapp.com/main`;
     const porticoEmpBaseUrl = `https://${workspaceId}.employeeaccess.tylerapp.com/main`;
     const porticoResBaseUrl = `https://${workspaceId}.residentaccess.tylerapp.com/main`;
@@ -251,9 +252,10 @@
 		el.rel = "noopener noreferrer";
 	  });
 
+
     porticoVenLinks.forEach(el => {
-		const path = el.getAttribute("data-ven-portico-path");
-		el.href = `${porticoVenBaseUrl}${path}`;
+		const path = el.getAttribute("data-esr-portico-path");
+		el.href = `${porticoEsrBaseUrl}${path}`;
 		if (!el.target) el.target = "_blank";
 		el.rel = "noopener noreferrer";
 	  });
@@ -314,6 +316,9 @@
 		if (iframe.hasAttribute("data-portico-path")) {
 		  const path = iframe.getAttribute("data-portico-path");
 		  iframe.src = `${porticoBaseUrl}${path}`;
+		} else if (iframe.hasAttribute("data-esr-portico-path")) {
+		  const path = iframe.getAttribute("data-esr-portico-path");
+		  iframe.src = `${porticoEsrBaseUrl}${path}`;
 		} else if (iframe.hasAttribute("data-ven-portico-path")) {
 		  const path = iframe.getAttribute("data-ven-portico-path");
 		  iframe.src = `${porticoVenBaseUrl}${path}`;
