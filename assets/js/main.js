@@ -219,7 +219,7 @@
     const exLinks = document.querySelectorAll('[data-ex-path]');
 	  const rootHost = window.location.hostname;
 
-	  const sandboxIDMatch = rootHost.match(/^(.*?)\-external/);
+	  const sandboxIDMatch = rootHost.match(/^(.*?)\-infrastructure/);
 	  let sandboxID = sandboxIDMatch ? sandboxIDMatch[1] : "";
 
 	  const knownPrefixes = ["eccdemocl-01", "eccdemocl-02"];
