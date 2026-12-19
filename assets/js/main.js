@@ -207,6 +207,12 @@
 
 	const initializeServiceLinks = function () {
 	  const porticoLinks = document.querySelectorAll('[data-portico-path]');
+
+	  const porticoVenLinks = document.querySelectorAll('[data-ven-portico-path]');
+    const porticoEmpLinks = document.querySelectorAll('[data-emp-portico-path]');
+    const porticoResLinks = document.querySelectorAll('[data-res-portico-path]');
+    const porticoAppLinks = document.querySelectorAll('[data-app-portico-path]');
+
 	  const enerGovLinks = document.querySelectorAll('[data-energov-path]');
 	  const cmLinks = document.querySelectorAll('[data-cm-path]');
 	  const mmLinks = document.querySelectorAll('[data-mm-path]');
@@ -216,27 +222,59 @@
 	  const sandboxIDMatch = rootHost.match(/^(.*?)\-external/);
 	  let sandboxID = sandboxIDMatch ? sandboxIDMatch[1] : "";
 
-	  const knownPrefixes = ["ecddemo-01", "ecddemo-02"];
+	  const knownPrefixes = ["eccdemocl-01", "eccdemocl-02"];
 
 	  let workspaceId = window.workspaceOverride || "";
 	  if (!workspaceId) {
-		if (sandboxID.includes("ecddemo-master")) {
-		  workspaceId = "ecddemo";
-	    } else if (sandboxID.startsWith("ecddemo-")) {
+		if (sandboxID.includes("eccdemocl-prime")) {
+		  workspaceId = "eccdemocl";
+	    } else if (sandboxID.startsWith("eccdemocl-")) {
 		  workspaceId = sandboxID;
 		  }
 	  }
 
-	  const porticoBaseUrl = `https://${workspaceId}.tylerportico.com`;
-	  const enerGovBaseUrl = `https://${sandboxID}-energov.echo.tylerdeploy.com`;
-	  const cmBaseUrl = `https://${sandboxID}-database.echo.tylerdeploy.com:8447`;
-	  const mmBaseUrl = `https://${sandboxID}-database.echo.tylerdeploy.com:8448`;
-    const exBaseUrl = `https://${sandboxID}-external.echo.tylerdeploy.com`;
+	  const porticoBaseUrl = `https://${workspaceId}.portico.com`;
+    const porticoVenBaseUrl = `https://${workspaceId}.vendoraccess.tylerapp.com/main`;
+    const porticoEmpBaseUrl = `https://${workspaceId}.employeeaccess.tylerapp.com/main`;
+    const porticoResBaseUrl = `https://${workspaceId}.residentaccess.tylerapp.com/main`;
+    const porticoAppBaseUrl = `https://${workspaceId}.applicantaccess.tylerapp.com/main`;
+	  const enerGovBaseUrl = `https://${sandboxID}-infrastructure.echo.tylerdeploy.com`;
+	  const cmBaseUrl = `https://${sandboxID}-application.echo.tylerdeploy.com`;
+	  const mmBaseUrl = `https://${sandboxID}-application.echo.tylerdeploy.com`;
+    const exBaseUrl = `https://${sandboxID}-infrastructure.echo.tylerdeploy.com`;
 
 	  // Anchor tag updates
 	  porticoLinks.forEach(el => {
 		const path = el.getAttribute("data-portico-path");
 		el.href = `${porticoBaseUrl}${path}`;
+		if (!el.target) el.target = "_blank";
+		el.rel = "noopener noreferrer";
+	  });
+
+    porticoVenLinks.forEach(el => {
+		const path = el.getAttribute("data-ven-portico-path");
+		el.href = `${porticoVenBaseUrl}${path}`;
+		if (!el.target) el.target = "_blank";
+		el.rel = "noopener noreferrer";
+	  });
+
+    porticoEmpLinks.forEach(el => {
+		const path = el.getAttribute("data-emp-portico-path");
+		el.href = `${porticoEmpBaseUrl}${path}`;
+		if (!el.target) el.target = "_blank";
+		el.rel = "noopener noreferrer";
+	  });
+
+    porticoResLinks.forEach(el => {
+		const path = el.getAttribute("data-res-portico-path");
+		el.href = `${porticoResBaseUrl}${path}`;
+		if (!el.target) el.target = "_blank";
+		el.rel = "noopener noreferrer";
+	  });
+
+    porticoAppLinks.forEach(el => {
+		const path = el.getAttribute("data-app-portico-path");
+		el.href = `${porticoAppBaseUrl}${path}`;
 		if (!el.target) el.target = "_blank";
 		el.rel = "noopener noreferrer";
 	  });
@@ -270,12 +308,24 @@
 	  });
 
 	  // Iframe support
-	  const iframes = document.querySelectorAll("iframe[data-portico-path], iframe[data-energov-path], iframe[data-cm-path], iframe[data-ex-path]");
+	  const iframes = document.querySelectorAll("iframe[data-portico-path], iframe[data-ven-portico-path], iframe[data-emp-portico-path], iframe[data-res-portico-path], iframe[data-app-portico-path], iframe[data-energov-path], iframe[data-cm-path], iframe[data-ex-path], iframe[data-mm-path]");
 
 	  iframes.forEach(iframe => {
 		if (iframe.hasAttribute("data-portico-path")) {
 		  const path = iframe.getAttribute("data-portico-path");
 		  iframe.src = `${porticoBaseUrl}${path}`;
+		} else if (iframe.hasAttribute("data-ven-portico-path")) {
+		  const path = iframe.getAttribute("data-ven-portico-path");
+		  iframe.src = `${porticoVenBaseUrl}${path}`;
+		} else if (iframe.hasAttribute("data-emp-portico-path")) {
+		  const path = iframe.getAttribute("data-emp-portico-path");
+		  iframe.src = `${porticoEmpBaseUrl}${path}`;
+		} else if (iframe.hasAttribute("data-res-portico-path")) {
+		  const path = iframe.getAttribute("data-res-portico-path");
+		  iframe.src = `${porticoResBaseUrl}${path}`;
+		} else if (iframe.hasAttribute("data-app-portico-path")) {
+		  const path = iframe.getAttribute("data-app-portico-path");
+		  iframe.src = `${porticoAppBaseUrl}${path}`;
 		} else if (iframe.hasAttribute("data-energov-path")) {
 		  const path = iframe.getAttribute("data-energov-path");
 		  iframe.src = `${enerGovBaseUrl}${path}`;
