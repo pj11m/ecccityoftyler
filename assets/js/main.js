@@ -252,13 +252,19 @@
 		el.rel = "noopener noreferrer";
 	  });
 
-
     porticoVenLinks.forEach(el => {
+		const path = el.getAttribute("data-ven-portico-path");
+		el.href = `${porticoVenBaseUrl}${path}`;
+		if (!el.target) el.target = "_blank";
+		el.rel = "noopener noreferrer";
+	  });
+
+    porticoEsrLinks.forEach(el => {
 		const path = el.getAttribute("data-esr-portico-path");
 		el.href = `${porticoEsrBaseUrl}${path}`;
 		if (!el.target) el.target = "_blank";
 		el.rel = "noopener noreferrer";
-	  });
+	  }); 
 
     porticoEmpLinks.forEach(el => {
 		const path = el.getAttribute("data-emp-portico-path");
@@ -310,7 +316,7 @@
 	  });
 
 	  // Iframe support
-	  const iframes = document.querySelectorAll("iframe[data-portico-path], iframe[data-ven-portico-path], iframe[data-emp-portico-path], iframe[data-res-portico-path], iframe[data-app-portico-path], iframe[data-energov-path], iframe[data-cm-path], iframe[data-ex-path], iframe[data-mm-path]");
+	  const iframes = document.querySelectorAll("iframe[data-portico-path], iframe[data-esr-portico-path], iframe[data-ven-portico-path], iframe[data-emp-portico-path], iframe[data-res-portico-path], iframe[data-app-portico-path], iframe[data-energov-path], iframe[data-cm-path], iframe[data-ex-path], iframe[data-mm-path]");
 
 	  iframes.forEach(iframe => {
 		if (iframe.hasAttribute("data-portico-path")) {
