@@ -233,7 +233,7 @@
 		  }
 	  }
 
-	  const porticoBaseUrl = `https://${workspaceId}.portico.com`;
+	  const porticoBaseUrl = `https://${workspaceId}.tylerportico.com`;
     const porticoEsrBaseUrl = `https://${workspaceId}.esr.tylerapp.com/requestcreate/main`;
     const porticoVenBaseUrl = `https://${workspaceId}.vendoraccess.tylerapp.com/main`;
     const porticoEmpBaseUrl = `https://${workspaceId}.employeeaccess.tylerapp.com/main`;
