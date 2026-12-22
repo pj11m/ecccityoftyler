@@ -238,7 +238,8 @@
     const porticoVenBaseUrl = `https://${workspaceId}.vendoraccess.tylerapp.com/main`;
     const porticoEmpBaseUrl = `https://${workspaceId}.employeeaccess.tylerapp.com/main`;
     const porticoResBaseUrl = `https://${workspaceId}.residentaccess.tylerapp.com/main`;
-    const porticoAppBaseUrl = `https://${workspaceId}.applicantaccess.tylerapp.com/main`;
+    const porticoAppBaseUrl = `https://${workspaceId}.employeeaccess.tylerapp.com/resident/jobs/job-list/jobs`;
+    const porticoFmrBaseUrl = `https://${workspaceId}.employeeaccess.tylerapp.com/resident/register`;
 	  const enerGovBaseUrl = `https://${sandboxID}-infrastructure.echo.tylerdeploy.com`;
 	  const cmBaseUrl = `https://${sandboxID}-application.echo.tylerdeploy.com`;
 	  const mmBaseUrl = `https://${sandboxID}-application.echo.tylerdeploy.com`;
@@ -265,6 +266,13 @@
 		if (!el.target) el.target = "_blank";
 		el.rel = "noopener noreferrer";
 	  }); 
+
+    porticoFmrLinks.forEach(el => {
+		const path = el.getAttribute("data-fmr-portico-path");
+		el.href = `${porticoFmrBaseUrl}${path}`;
+		if (!el.target) el.target = "_blank";
+		el.rel = "noopener noreferrer";
+	  });
 
     porticoEmpLinks.forEach(el => {
 		const path = el.getAttribute("data-emp-portico-path");
@@ -316,12 +324,15 @@
 	  });
 
 	  // Iframe support
-	  const iframes = document.querySelectorAll("iframe[data-portico-path], iframe[data-esr-portico-path], iframe[data-ven-portico-path], iframe[data-emp-portico-path], iframe[data-res-portico-path], iframe[data-app-portico-path], iframe[data-energov-path], iframe[data-cm-path], iframe[data-ex-path], iframe[data-mm-path]");
+	  const iframes = document.querySelectorAll("iframe[data-portico-path], iframe[data-fmr-portico-path], iframe[data-esr-portico-path], iframe[data-ven-portico-path], iframe[data-emp-portico-path], iframe[data-res-portico-path], iframe[data-app-portico-path], iframe[data-energov-path], iframe[data-cm-path], iframe[data-ex-path], iframe[data-mm-path]");
 
 	  iframes.forEach(iframe => {
 		if (iframe.hasAttribute("data-portico-path")) {
 		  const path = iframe.getAttribute("data-portico-path");
 		  iframe.src = `${porticoBaseUrl}${path}`;
+		} else if (iframe.hasAttribute("data-fmr-portico-path")) {
+		  const path = iframe.getAttribute("data-fmr-portico-path");
+		  iframe.src = `${porticoFmrBaseUrl}${path}`;
 		} else if (iframe.hasAttribute("data-esr-portico-path")) {
 		  const path = iframe.getAttribute("data-esr-portico-path");
 		  iframe.src = `${porticoEsrBaseUrl}${path}`;
