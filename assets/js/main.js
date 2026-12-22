@@ -211,6 +211,7 @@
 	  const porticoVenLinks = document.querySelectorAll('[data-ven-portico-path]');
     const porticoEmpLinks = document.querySelectorAll('[data-emp-portico-path]');
     const porticoResLinks = document.querySelectorAll('[data-res-portico-path]');
+    const porticoFmrLinks = document.querySelectorAll('[data-fmr-portico-path]');
     const porticoAppLinks = document.querySelectorAll('[data-app-portico-path]');
 
 	  const enerGovLinks = document.querySelectorAll('[data-energov-path]');
