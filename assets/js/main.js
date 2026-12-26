@@ -239,7 +239,7 @@
     const porticoVenBaseUrl = `https://${workspaceId}.vendoraccess.tylerapp.com/main`;
     const porticoEmpBaseUrl = `https://${workspaceId}.employeeaccess.tylerapp.com/main`;
     const porticoResBaseUrl = `https://${workspaceId}.residentaccess.tylerapp.com/main`;
-    const porticoAppBaseUrl = `https://${workspaceId}.employeeaccess.tylerapp.com/resident/jobs/job-list/jobs`;
+    const porticoAppBaseUrl = `https://${workspaceId}.employeeaccess.tylerapp.com/resident/jobs`;
     const porticoFmrBaseUrl = `https://${workspaceId}.employeeaccess.tylerapp.com/resident/register`;
 	  const enerGovBaseUrl = `https://${sandboxID}-infrastructure.echo.tylerdeploy.com`;
 	  const cmBaseUrl = `https://${sandboxID}-application.echo.tylerdeploy.com`;
